@@ -1,5 +1,7 @@
+import json
 import subprocess
 import sys
+import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -19,6 +21,18 @@ def ask_bool(prompt: str, default: bool = True) -> bool:
     if not val:
         return default
     return val in ("y", "yes", "1")
+
+
+def detect_ollama_models(base_url: str = "http://127.0.0.1:11434") -> list[str]:
+    try:
+        url = f"{base_url.rstrip('/')}/api/tags"
+        with urllib.request.urlopen(url, timeout=2) as resp:
+            if resp.status == 200:
+                data = json.loads(resp.read().decode("utf-8"))
+                return [m["name"] for m in data.get("models", []) if "name" in m]
+    except Exception:
+        pass
+    return []
 
 
 def main():
@@ -66,10 +80,25 @@ def main():
     if routing_enabled:
         cheap_model = ask("Cheap model for simple requests", def_cheap)
         exp_model = ask("Expensive model for complex requests", def_exp)
-        ollama_enabled = ask_bool("Use local Ollama for simple requests?", False)
-        if ollama_enabled:
-            ollama_url = ask("Ollama URL", ollama_url)
-            ollama_model = ask("Ollama model", ollama_model)
+
+        detected_models = detect_ollama_models(ollama_url)
+        if detected_models:
+            print(f"\nLocal Ollama detected at {ollama_url}!")
+            if ask_bool("Use local Ollama for simple requests?", True):
+                ollama_enabled = True
+                print("Installed models:")
+                for idx, name in enumerate(detected_models, start=1):
+                    print(f"  {idx}) {name}")
+                sel = ask("Select model number (or type name)", "1")
+                if sel.isdigit() and 1 <= int(sel) <= len(detected_models):
+                    ollama_model = detected_models[int(sel) - 1]
+                else:
+                    ollama_model = sel
+        else:
+            if ask_bool("Local Ollama not detected. Configure a custom Ollama URL?", False):
+                ollama_enabled = True
+                ollama_url = ask("Ollama URL", ollama_url)
+                ollama_model = ask("Ollama model", ollama_model)
 
     # 4. Telegram alerts
     tg_token = ""
