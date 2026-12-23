@@ -1,0 +1,41 @@
+# TokenSentry configuration example
+# Copy this file to config.yaml and edit as needed.
+
+upstream_url: "https://api.openai.com"   # or https://api.anthropic.com
+daily_limit_usd: 2.00
+
+telegram:
+  token: ""     # Optional: Telegram bot token from @BotFather
+  chat_id: ""   # Optional: Your Telegram chat ID
+
+# Prices per 1M tokens: [input, output]
+prices:
+  default: [2.50, 10.00]
+  gpt-4o-mini: [0.15, 0.60]
+  gpt-4o: [2.50, 10.00]
+  claude-3-5-sonnet-20241022: [3.00, 15.00]
+  claude-3-7-sonnet-20250219: [3.00, 15.00]
+  claude-sonnet-4-20250514: [3.00, 15.00]
+  claude-3-5-haiku-20241022: [0.80, 4.00]
+
+# Smart model router (default: cheap cloud model <-> expensive cloud model)
+routing:
+  enabled: true
+  max_chars_for_cheap: 1200
+  cheap_model: "gpt-4o-mini"       # for Anthropic: "claude-3-5-haiku-20241022"
+  expensive_model: "gpt-4o"        # for Anthropic: "claude-sonnet-4-20250514"
+  complex_keywords:
+    - "refactor"
+    - "architecture"
+    - "debug"
+    - "security"
+    - "optimize"
+    - "рефакторинг"
+    - "архитектура"
+    - "оптимизируй"
+    - "баг"
+  # Optional: local Ollama for simple prompts (disabled by default)
+  ollama:
+    enabled: false
+    url: "http://127.0.0.1:11434"
+    model: "qwen2.5-coder:7b"

@@ -1,0 +1,10 @@
+services:
+  tokensentry:
+    build: .
+    container_name: tokensentry-proxy
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8088:8088"
+    volumes:
+      - ./config.yaml:/app/config.yaml:ro
+      - ./data:/app/data
