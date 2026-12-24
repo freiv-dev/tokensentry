@@ -23,3 +23,11 @@ Lightweight self-hosted **AI Budget Proxy & Smart Model Router** for coding agen
    ```bash
    git clone [https://github.com/freiv-dev/tokensentry.git](https://github.com/freiv-dev/tokensentry.git)
    cd tokensentry
+
+
+## Support
+
+If these scripts saved you an evening of debugging, you can support the project:
+
+* **TON / USDT (TON network):** `UQCSeJuuv2aB3n6MWZhC9USzPZbLnbyqAfcpXCulJegTFqCB`
+* **USDT (TRC20):** `TDdCBzxCBJFmnPZuTbLb5CJ3TVop6edtco`
